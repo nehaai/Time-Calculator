@@ -18,6 +18,7 @@ It runs quietly in the background on your Mac, sampling your active window every
 |---|---|
 | **App tracking** | Detects your active window every 3 seconds |
 | **Browser tracking** | Captures URLs from Chrome, Safari, Brave, Arc, Firefox, Edge |
+| **Native desktop app** | Opens in a real macOS window — no browser needed |
 | **Live dashboard** | Real-time web dashboard with daily, weekly & monthly views |
 | **Productivity score** | Rates your day — are you working or "working"? |
 | **Usage alerts** | "You've been on YouTube for 45 minutes" |
@@ -44,12 +45,29 @@ cd Time-Calculator
 pip install -e .
 ```
 
+### Option 1: Native desktop app (recommended)
+
 ```bash
-timecalc start          # Start tracking
+timecalc app            # Opens dashboard in a native macOS window
+```
+
+No browser, no localhost URL — just a clean native window with your full dashboard.
+
+### Option 2: Browser dashboard
+
+```bash
+timecalc start          # Start tracking in background
 timecalc live           # Open dashboard at localhost:7777
 ```
 
-That's it. You're tracking.
+### Build as a standalone .app
+
+```bash
+pip install pyinstaller
+pyinstaller app.spec
+```
+
+This creates `dist/SoThatsWhereMyTimeWent.app` — drag it to Applications and double-click to run.
 
 ## Other commands
 
@@ -66,7 +84,8 @@ timecalc autostart --install  # Auto-start on login
 
 - macOS 12+
 - Python 3.10+
-- Grant Accessibility permission to your terminal app (System Settings > Privacy & Security > Accessibility)
+- `pywebview` (installed automatically with `pip install -e .`)
+- Grant Accessibility permission to your terminal app or the .app (System Settings > Privacy & Security > Accessibility)
 
 ## Privacy
 
