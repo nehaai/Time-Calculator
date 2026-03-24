@@ -958,6 +958,15 @@ def email_send(to_email, period, no_csv):
     click.echo(result)
 
 
+@cli.command()
+@click.option("--port", "-p", default=7777, type=int, help="Dashboard port")
+@click.option("--idle-threshold", default=300, type=int, help="Idle threshold in seconds")
+def app(port, idle_threshold):
+    """Launch the native desktop app (no browser needed)."""
+    from .app import main as app_main
+    app_main(port=port, idle_threshold=idle_threshold)
+
+
 def main():
     cli()
 

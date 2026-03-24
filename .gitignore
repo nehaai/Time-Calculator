@@ -30,3 +30,15 @@ venv/
 email_config.json
 email_recipients.json
 credentials*.json
+
+# py2app
+*.app
+node_modules/
+package*.json
+
+# Article drafts
+ARTICLE.md
+SUBSTACK_ARTICLE.md
+SoThatsWhereMyTimeWent_Article.docx
+SoThatsWhereMyTimeWent_Short.md
+screenshots/

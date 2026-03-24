@@ -9,13 +9,13 @@ from urllib.parse import urlparse, parse_qs
 
 from jinja2 import Environment, FileSystemLoader
 
-from .config import ensure_dirs
+from .config import ensure_dirs, get_resource_path
 from .daemon import read_pid
 from .db import Database
 from .html_report import render_report_html
 from .reporter import Reporter, format_duration, get_week_range, get_month_range
 
-TEMPLATE_DIR = Path(__file__).parent / "templates"
+TEMPLATE_DIR = get_resource_path("templates")
 DAY_NAMES = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
 MONTH_NAMES = [
     "", "January", "February", "March", "April", "May", "June",

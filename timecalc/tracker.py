@@ -2,6 +2,7 @@
 
 import logging
 import signal
+import threading
 import time
 from datetime import datetime
 from urllib.parse import urlparse
@@ -33,8 +34,9 @@ class Tracker:
         """Begin tracking. Sets up signal handlers and enters the poll loop."""
         import os
 
-        signal.signal(signal.SIGTERM, self._handle_signal)
-        signal.signal(signal.SIGINT, self._handle_signal)
+        if threading.current_thread() is threading.main_thread():
+            signal.signal(signal.SIGTERM, self._handle_signal)
+            signal.signal(signal.SIGINT, self._handle_signal)
 
         self.session_id = self.db.start_session(os.getpid())
         logger.info("Tracking started (session %d, PID %d)", self.session_id, os.getpid())

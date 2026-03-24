@@ -1,5 +1,6 @@
 """Configuration constants for SoThatsWhereMyTimeWent."""
 
+import sys
 from pathlib import Path
 
 # Paths
@@ -86,6 +87,21 @@ DEFAULT_DOMAIN_CATEGORIES = {
         "news.ycombinator.com", "techcrunch.com", "theverge.com",
     ],
 }
+
+
+def get_resource_path(relative_path):
+    """Get the correct path to a resource, works both in dev and bundled app."""
+    if getattr(sys, 'frozen', False):
+        # PyInstaller: check _MEIPASS first, then Resources/timecalc/
+        meipass = getattr(sys, '_MEIPASS', None)
+        if meipass:
+            candidate = Path(meipass) / "timecalc" / relative_path
+            if candidate.exists():
+                return candidate
+        base = Path(sys.executable).parent.parent / "Resources" / "timecalc"
+    else:
+        base = Path(__file__).parent
+    return base / relative_path
 
 
 def ensure_dirs():
