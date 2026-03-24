@@ -1,70 +1,76 @@
 # SoThatsWhereMyTimeWent
 
-A macOS desktop time tracker that monitors your app usage, browser activity, and productivity — all stored 100% locally.
+> "It's only been 5 minutes on Reddit..." *checks tracker* "...it's been 3 hours."
 
-## Features
+Ever wonder where your day actually goes? This app watches so you don't have to. It silently tracks every app, every tab, every rabbit hole — then shows you the brutal truth.
 
-- **Automatic app tracking** — detects the active window every 3 seconds
-- **Browser tracking** — captures URLs and domains from Chrome, Safari, Brave, Arc, Firefox, Edge
-- **Live dashboard** — web UI at `localhost:7777` with daily/weekly/monthly views
-- **Productivity scoring** — auto-categorizes apps as productive, neutral, or distracting
-- **Usage alerts** — get notified when you spend too long on specific apps or sites
-- **Focus mode** — block distracting apps/sites for a set duration
-- **Pomodoro timer** — built-in 25/5 timer with session tracking
-- **Daily goals** — set targets like "4hrs coding" and track progress
-- **Categories & projects** — group apps into categories and map them to projects
-- **Comparisons** — week vs week, month vs month trend analysis
-- **Streaks** — track consecutive days of hitting your goals
-- **Heatmap** — see your most productive hours and days
-- **Break reminders** — alerts after extended work sessions
-- **AI insights** — local pattern analysis with weekly summaries
-- **Email reports** — send reports to yourself or others with CSV attachments
-- **CSV/PDF export** — download your data anytime
-- **Menubar widget** — native macOS menubar showing live stats
-- **Auto-start on login** — LaunchAgent integration
+**100% local. 100% private. 100% honest.**
 
-## Install
+---
+
+## What it does
+
+It runs quietly in the background on your Mac, sampling your active window every 3 seconds. At the end of the day, you get a full breakdown of where your time *actually* went — not where you *think* it went.
+
+## The full feature list (yes, it does all of this)
+
+| Feature | What it does |
+|---|---|
+| **App tracking** | Detects your active window every 3 seconds |
+| **Browser tracking** | Captures URLs from Chrome, Safari, Brave, Arc, Firefox, Edge |
+| **Live dashboard** | Real-time web dashboard with daily, weekly & monthly views |
+| **Productivity score** | Rates your day — are you working or "working"? |
+| **Usage alerts** | "You've been on YouTube for 45 minutes" |
+| **Focus mode** | Blocks distracting apps/sites for a set duration |
+| **Pomodoro timer** | 25min work / 5min break cycles |
+| **Daily goals** | Set targets like "4hrs of coding" |
+| **Categories** | Group apps into Work, Social, Entertainment, etc. |
+| **Projects** | Map apps + sites to specific projects |
+| **Week vs week** | Compare this week to last week (or any two weeks) |
+| **Streaks** | "5 days in a row hitting your goal" |
+| **Heatmap** | Your most productive hours at a glance |
+| **Break reminders** | "You've been at it for 2 hours, take a walk" |
+| **AI insights** | "You spent 40% more time on Slack this week" |
+| **Email reports** | Send daily/weekly/monthly reports to anyone |
+| **CSV / PDF export** | Your data, your way |
+| **Menubar widget** | Live stats in your macOS menubar |
+| **Auto-start** | Starts tracking when you log in |
+
+## Get started
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/SoThatsWhereMyTimeWent.git
-cd SoThatsWhereMyTimeWent
+git clone https://github.com/nehaai/Time-Calculator.git
+cd Time-Calculator
 pip install -e .
 ```
 
-## Quick Start
-
 ```bash
-timecalc start          # Start tracking (background)
-timecalc stop           # Stop tracking
-timecalc status         # Check if running
-timecalc report         # Today's report
-timecalc report --week  # Weekly report
-timecalc report --month # Monthly report
+timecalc start          # Start tracking
 timecalc live           # Open dashboard at localhost:7777
 ```
 
-## Dashboard
+That's it. You're tracking.
+
+## Other commands
 
 ```bash
-timecalc live
-# Open http://127.0.0.1:7777
-```
-
-## Auto-start on login
-
-```bash
-timecalc autostart --install
+timecalc stop           # Stop tracking
+timecalc status         # Check if running
+timecalc report         # Today's report (terminal)
+timecalc report --week  # Weekly report
+timecalc report --month # Monthly report
+timecalc autostart --install  # Auto-start on login
 ```
 
 ## Requirements
 
 - macOS 12+
 - Python 3.10+
-- Accessibility permission for your terminal app (System Settings > Privacy & Security > Accessibility)
+- Grant Accessibility permission to your terminal app (System Settings > Privacy & Security > Accessibility)
 
 ## Privacy
 
-All data is stored locally at `~/.timecalc/`. Nothing is sent to any server. Your usage data never leaves your machine.
+Your data never leaves your machine. Everything is stored locally at `~/.timecalc/`. No accounts, no cloud, no telemetry. Just you and the uncomfortable truth about your screen time.
 
 ## License
 
