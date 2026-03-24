@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Data (user-specific, contains usage history)
+.timecalc/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# Claude Code
+.claude/
+
+# Environment
+.env
+*.env
+venv/
+.venv/
+
+# Secrets
+email_config.json
+email_recipients.json
+credentials*.json

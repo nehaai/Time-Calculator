@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SoThatsWhereMyTimeWent — Dashboard</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: #f0f4f8;
+    color: #1e293b;
+    padding: 40px 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+  a { color: inherit; text-decoration: none; }
+
+  /* Header */
+  .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 36px; }
+  h1 { font-size: 1.8rem; color: #0f172a; }
+  .header-links { display: flex; gap: 12px; }
+  .header-links a {
+    background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px;
+    padding: 8px 16px; font-size: 0.85rem; color: #475569; transition: all 0.2s;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+  }
+  .header-links a:hover { border-color: #3b82f6; color: #3b82f6; }
+
+  /* Summary cards */
+  .summary { display: flex; gap: 16px; margin-bottom: 36px; flex-wrap: wrap; }
+  .stat-card {
+    background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px;
+    padding: 18px 24px; flex: 1; min-width: 140px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  }
+  .stat-card .label { color: #94a3b8; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.5px; }
+  .stat-card .value { font-size: 1.6rem; font-weight: 700; color: #0f172a; margin-top: 2px; }
+  .stat-card.highlight .value { color: #2563eb; }
+
+  /* Status indicator */
+  .status { display: flex; align-items: center; gap: 8px; margin-bottom: 28px; }
+  .status-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: {{ '#22c55e' if is_running else '#94a3b8' }};
+    {% if is_running %}box-shadow: 0 0 6px #22c55e88;{% endif %}
+  }
+  .status-text { color: #64748b; font-size: 0.85rem; }
+  .status-text span { color: {{ '#16a34a' if is_running else '#64748b' }}; font-weight: 600; }
+
+  /* Date cards grid */
+  h2 { font-size: 1.1rem; color: #475569; margin-bottom: 16px; }
+  .dates-grid { display: flex; flex-direction: column; gap: 8px; }
+
+  .date-card {
+    display: flex; align-items: center; gap: 16px;
+    background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px;
+    padding: 16px 20px; transition: all 0.2s; cursor: pointer;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+  }
+  .date-card:hover { border-color: #3b82f6; transform: translateX(4px); box-shadow: 0 2px 8px rgba(59,130,246,0.1); }
+  .date-card.today { border-color: #93c5fd; background: #f8faff; }
+
+  .date-info { min-width: 90px; }
+  .date-day { font-size: 1.1rem; font-weight: 600; color: #0f172a; }
+  .date-weekday { font-size: 0.8rem; color: #94a3b8; margin-top: 2px; }
+
+  .date-bar-area { flex: 1; display: flex; align-items: center; gap: 12px; }
+  .date-bar-bg { flex: 1; background: #e2e8f0; border-radius: 4px; height: 10px; overflow: hidden; }
+  .date-bar-fill {
+    height: 100%; border-radius: 4px;
+    background: linear-gradient(90deg, #3b82f6, #06b6d4);
+  }
+  .date-time { color: #2563eb; font-weight: 600; font-size: 0.9rem; min-width: 65px; text-align: right; }
+
+  .date-meta { display: flex; gap: 16px; min-width: 180px; justify-content: flex-end; }
+  .date-meta-item { color: #94a3b8; font-size: 0.8rem; }
+  .date-meta-item span { color: #475569; }
+
+  .today-badge {
+    background: #dbeafe; color: #2563eb; font-size: 0.65rem;
+    padding: 2px 8px; border-radius: 10px; text-transform: uppercase;
+    letter-spacing: 0.5px; font-weight: 600;
+  }
+
+  /* Empty state */
+  .empty {
+    text-align: center; padding: 60px 20px; color: #94a3b8;
+  }
+  .empty h3 { color: #475569; margin-bottom: 8px; }
+  .empty code { background: #ffffff; padding: 4px 10px; border-radius: 4px; color: #2563eb; border: 1px solid #e2e8f0; }
+
+  /* Month separator */
+  .month-label {
+    font-size: 0.85rem; color: #94a3b8; text-transform: uppercase;
+    letter-spacing: 1px; margin-top: 20px; margin-bottom: 8px; padding-left: 4px;
+  }
+
+  footer {
+    text-align: center; color: #94a3b8; font-size: 0.75rem;
+    margin-top: 40px; padding-top: 20px; border-top: 1px solid #e2e8f0;
+  }
+</style>
+</head>
+<body>
+
+  <div class="header">
+    <h1>SoThatsWhereMyTimeWent</h1>
+    <div class="header-links">
+      <a href="/week">This Week</a>
+      <a href="/month">This Month</a>
+      <a href="/alerts">Alerts</a>
+    </div>
+  </div>
+
+  <div class="status">
+    <div class="status-dot"></div>
+    <div class="status-text">Tracker is <span>{{ 'running' if is_running else 'stopped' }}</span></div>
+  </div>
+
+  <div class="summary">
+    <div class="stat-card highlight">
+      <div class="label">Today</div>
+      <div class="value">{{ today_active }}</div>
+    </div>
+    <div class="stat-card">
+      <div class="label">This Week</div>
+      <div class="value">{{ week_active }}</div>
+    </div>
+    <div class="stat-card">
+      <div class="label">This Month</div>
+      <div class="value">{{ month_active }}</div>
+    </div>
+    <div class="stat-card">
+      <div class="label">Days Tracked</div>
+      <div class="value">{{ total_days }}</div>
+    </div>
+  </div>
+
+  {% if days %}
+  <h2>All Days</h2>
+  <div class="dates-grid">
+    {% for day in days %}
+    {% if day.show_month_label %}
+    <div class="month-label">{{ day.month_label }}</div>
+    {% endif %}
+    <a href="/day/{{ day.date }}" class="date-card {{ 'today' if day.is_today else '' }}">
+      <div class="date-info">
+        <div class="date-day">{{ day.display_day }}</div>
+        <div class="date-weekday">{{ day.weekday }}</div>
+      </div>
+      <div class="date-bar-area">
+        <div class="date-bar-bg">
+          <div class="date-bar-fill" style="width: {{ day.bar_pct }}%"></div>
+        </div>
+        <div class="date-time">{{ day.active_time }}</div>
+      </div>
+      <div class="date-meta">
+        <div class="date-meta-item"><span>{{ day.app_count }}</span> apps</div>
+        {% if day.top_app %}
+        <div class="date-meta-item">Top: <span>{{ day.top_app }}</span></div>
+        {% endif %}
+      </div>
+      {% if day.is_today %}
+      <div class="today-badge">today</div>
+      {% endif %}
+    </a>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty">
+    <h3>No tracking data yet</h3>
+    <p>Start tracking with <code>timecalc start</code></p>
+  </div>
+  {% endif %}
+
+  <footer>SoThatsWhereMyTimeWent — All data stored locally at ~/.timecalc</footer>
+
+</body>
+</html>
